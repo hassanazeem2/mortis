@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+"""MORTIS — AWS Credential Forensics Engine. Author: hassanazeem2."""
 
 import typer
 import time
+from pathlib import Path
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt
@@ -10,7 +12,7 @@ import pyfiglet
 from core.config import load_config, setup_wizard
 from core.menu import main_menu
 from core.session import get_case_id
-from core.version import __version__
+from core.version import __version__, __author__, __author_name__, __repo__
 
 console = Console()
 app = typer.Typer(add_completion=False)
@@ -22,7 +24,7 @@ def print_banner():
     console.print(f"[bold red]{BANNER}[/bold red]")
     console.print("[red]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/red]")
     console.print("[red]  AWS Credential Forensics Engine  |  Hassan Azeem[/red]")
-    console.print(f"[dim red]  Case ID: {get_case_id()} · v{__version__}[/dim red]")
+    console.print(f"[dim red]  Case ID: {get_case_id()} · v{__version__} · {__author__}[/dim red]")
     console.print("[red]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/red]")
     console.print()
 
@@ -76,11 +78,20 @@ def main(
     setup: bool = typer.Option(False, "--setup", help="Run setup wizard"),
     demo: bool = typer.Option(False, "--demo", help="Run simulated investigation (no credentials needed)"),
     version: bool = typer.Option(False, "--version", help="Show version"),
+    changelog: bool = typer.Option(False, "--changelog", help="Show changelog"),
     scan_repo: str = typer.Option(None, "--scan-repo", help="Directly scan a GitHub repo URL"),
     inspect: str = typer.Option(None, "--inspect", help="Inspect a specific key ID"),
 ):
     if version:
-        console.print(f"MORTIS v{__version__} — hassanazeem2")
+        console.print(f"MORTIS v{__version__} — {__author__} ({__repo__})")
+        raise typer.Exit()
+
+    if changelog:
+        path = Path(__file__).parent / "CHANGELOG.md"
+        if path.exists():
+            console.print(path.read_text())
+        else:
+            console.print("[red]  CHANGELOG.md not found.[/red]")
         raise typer.Exit()
 
     print_banner()

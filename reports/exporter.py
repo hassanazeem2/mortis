@@ -1,3 +1,5 @@
+"""MORTIS report export — JSON, Markdown, HTML, SARIF. Author: hassanazeem2."""
+
 import json
 from datetime import datetime
 from pathlib import Path
@@ -6,6 +8,7 @@ from rich.prompt import Prompt
 
 from core.case_store import get_findings, load_case, list_cases
 from core.session import get_case_id
+from core.version import __version__, __author__, __repo__
 
 
 def export_menu(config: dict, console: Console):
@@ -44,8 +47,9 @@ def _build_report(findings: list) -> dict:
     return {
         "case_id": get_case_id(),
         "generated": datetime.now().isoformat(),
-        "tool": "MORTIS — AWS Credential Forensics Engine",
-        "author": "hassanazeem2",
+        "tool": f"MORTIS v{__version__} — AWS Credential Forensics Engine",
+        "author": __author__,
+        "repository": __repo__,
         "total_findings": len(findings),
         "critical": sum(1 for f in findings if f.get("severity") == "CRITICAL"),
         "high": sum(1 for f in findings if f.get("severity") == "HIGH"),
@@ -77,7 +81,7 @@ def export_markdown(findings: list | None, console: Console):
         "# MORTIS — Forensic Report",
         f"**Case ID:** {report['case_id']}",
         f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M UTC')}",
-        f"**Author:** hassanazeem2",
+        f"**Author:** {__author__}",
         "",
         "## Summary",
         f"- **Total Findings:** {report['total_findings']}",
@@ -149,7 +153,7 @@ def export_html(findings: list | None, console: Console):
 </head>
 <body>
   <h1>MORTIS Forensic Report</h1>
-  <p class="meta">Case {report['case_id']} · {report['generated'][:19]} UTC · hassanazeem2</p>
+  <p class="meta">Case {report['case_id']} · {report['generated'][:19]} UTC · {__author__} · v{__version__}</p>
   <div class="stats">
     <div class="stat"><strong>{report['total_findings']}</strong><br>Findings</div>
     <div class="stat"><strong>{report['critical']}</strong><br>Critical</div>
@@ -196,8 +200,8 @@ def export_sarif(findings: list | None, console: Console):
             "tool": {
                 "driver": {
                     "name": "MORTIS",
-                    "version": "1.1.0",
-                    "informationUri": "https://github.com/hassanazeem2/mortis1",
+                    "version": __version__,
+                    "informationUri": __repo__,
                 }
             },
             "results": results,

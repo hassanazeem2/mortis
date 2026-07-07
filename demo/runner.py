@@ -1,4 +1,4 @@
-import time
+"""MORTIS demo mode — simulated investigation. Author: hassanazeem2."""
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table

@@ -1,3 +1,5 @@
+"""MORTIS CloudTrail analyzer. Author: hassanazeem2."""
+
 import boto3
 from datetime import datetime, timedelta
 from botocore.exceptions import ClientError, NoCredentialsError

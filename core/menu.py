@@ -5,10 +5,13 @@ from rich.table import Table
 from rich import box
 from rich.prompt import Prompt
 
+from core.version import __version__, __author__
+
+
 def main_menu(config: dict, console: Console):
     while True:
         console.print("[red]━━━ MAIN MENU ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/red]")
-        console.print()
+        console.print(f"[dim red]  v{__version__} · {__author__}[/dim red]")
         console.print("[bold red]  EXHUMATION[/bold red] [dim red]— find exposed secrets[/dim red]")
         console.print("[bold red]  [1][/bold red] [red]Scan GitHub Repository[/red]")
         console.print("[bold red]  [2][/bold red] [red]Scan S3 Buckets[/red]")
@@ -23,6 +26,9 @@ def main_menu(config: dict, console: Console):
         console.print()
         console.print("[bold red]  DEMO[/bold red] [dim red]— try without credentials[/dim red]")
         console.print("[bold red]  [7][/bold red] [red]Run Demo Investigation[/red]")
+        console.print()
+        console.print("[bold red]  HISTORY[/bold red] [dim red]— past investigations[/dim red]")
+        console.print("[bold red]  [8][/bold red] [red]View Case History[/red]")
         console.print("[bold red]  [0][/bold red] [dim red]Exit[/dim red]")
         console.print()
 
@@ -56,6 +62,10 @@ def main_menu(config: dict, console: Console):
         elif choice == "7":
             from demo.runner import run_demo
             run_demo(console)
+
+        elif choice == "8":
+            from core.case_history import view_case_history
+            view_case_history(console)
 
         elif choice == "0":
             console.print("[dim red]  Shutting down MORTIS...[/dim red]")

@@ -1,3 +1,5 @@
+"""MORTIS full forensic report. Author: hassanazeem2."""
+
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt, Confirm

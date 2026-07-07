@@ -1,3 +1,5 @@
+"""MORTIS GitHub repository scanner. Author: hassanazeem2."""
+
 import re
 import time
 import base64

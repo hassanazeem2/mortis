@@ -1,3 +1,4 @@
+"""MORTIS session case ID management. Author: hassanazeem2."""
 import uuid
 from datetime import datetime
 

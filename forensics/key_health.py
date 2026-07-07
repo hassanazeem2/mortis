@@ -1,3 +1,5 @@
+"""MORTIS IAM key health check. Author: hassanazeem2."""
+
 import boto3
 from botocore.exceptions import ClientError
 from rich.console import Console

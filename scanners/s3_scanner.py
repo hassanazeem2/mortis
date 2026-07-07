@@ -1,3 +1,5 @@
+"""MORTIS S3 bucket scanner. Author: hassanazeem2."""
+
 import re
 import boto3
 import json

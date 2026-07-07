@@ -1,3 +1,5 @@
+"""MORTIS credential autopsy report. Author: hassanazeem2."""
+
 from rich.console import Console
 from rich.panel import Panel
 

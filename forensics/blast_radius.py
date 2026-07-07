@@ -1,3 +1,5 @@
+"""MORTIS blast radius visualization. Author: hassanazeem2."""
+
 from collections import defaultdict
 
 SERVICE_MAP = {

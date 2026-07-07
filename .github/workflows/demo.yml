@@ -1,4 +1,4 @@
-name: Demo
+name: MORTIS Demo
 
 on:
   push:
@@ -15,4 +15,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python mortis.py --version
       - run: python mortis.py --demo

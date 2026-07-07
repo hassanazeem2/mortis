@@ -1,5 +1,5 @@
 #!/bin/sh
-# MORTIS pre-commit hook — blocks AWS access keys from being committed.
+# MORTIS pre-commit hook v1.2.0 — blocks AWS access keys. Author: hassanazeem2
 # Install: ./scripts/install-hook.sh
 
 PATTERN='(AKIA|ABIA|ACCA|ASIA)[A-Z0-9]{16}'

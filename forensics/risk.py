@@ -1,3 +1,5 @@
+"""MORTIS exposure risk scoring. Author: hassanazeem2."""
+
 SEVERITY_BASE = {"CRITICAL": 40, "HIGH": 25, "MEDIUM": 10, "LOW": 5}
 
 RISK_LABELS = [

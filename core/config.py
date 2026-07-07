@@ -1,9 +1,13 @@
+"""MORTIS configuration and setup wizard. Author: hassanazeem2."""
+
 import os
 import json
 from pathlib import Path
 from rich.console import Console
 from rich.panel import Panel
 from rich.prompt import Prompt, Confirm
+
+from core.version import __version__, __author__
 
 CONFIG_PATH = Path.home() / ".mortis" / "config.json"
 
@@ -20,7 +24,9 @@ def save_config(config: dict):
 
 def setup_wizard(console: Console):
     console.print(Panel(
-        "[bold red]MORTIS SETUP WIZARD[/bold red]\n[dim red]Configure your AWS and GitHub credentials[/dim red]",
+        f"[bold red]MORTIS SETUP WIZARD[/bold red]\n"
+        f"[dim red]v{__version__} · {__author__}[/dim red]\n"
+        f"[dim red]Configure your AWS and GitHub credentials[/dim red]",
         border_style="red",
         padding=(1, 2)
     ))

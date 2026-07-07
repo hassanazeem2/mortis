@@ -1,4 +1,4 @@
-"""Sanitized sample data for --demo mode. No real credentials."""
+"""MORTIS demo sample data. Author: hassanazeem2."""
 
 from datetime import datetime, timedelta
 

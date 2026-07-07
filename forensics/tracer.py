@@ -1,3 +1,5 @@
+"""MORTIS credential forensic tracer. Author: hassanazeem2."""
+
 import json
 import re
 import boto3

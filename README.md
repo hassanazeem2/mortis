@@ -159,8 +159,8 @@ pie title Secret types scanned
 ## Quick start
 
 ```bash
-git clone https://github.com/hassanazeem2/mortis1.git
-cd mortis1
+git clone https://github.com/hassanazeem2/mortis.git
+cd mortis
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -169,7 +169,8 @@ pip install -r requirements.txt
 python mortis.py --setup    # one-time config
 python mortis.py              # interactive menu
 python mortis.py --demo       # try it instantly — no credentials needed
-python mortis.py --version    # show version
+python mortis.py --version    # show version (v1.2.0)
+python mortis.py --changelog  # print release notes
 ```
 
 ### One-liners
@@ -263,6 +264,18 @@ graph TD
 
 ---
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for full release history.
+
+**Latest — v1.2.0 (2026-07-07)**
+- Case history viewer (menu option 8)
+- `--changelog` CLI flag
+- Author and version metadata in all case files
+- `hassanazeem2` attribution across all modules
+
+---
+
 ## Pre-commit hook
 
 Block AWS keys before they reach GitHub:
@@ -281,6 +294,7 @@ Block AWS keys before they reach GitHub:
 - [x] Scan history / case file persistence (`~/.mortis/cases/`)
 - [x] Key health check (IAM `GetAccessKeyLastUsed`)
 - [x] Pre-commit hook
+- [x] Case history viewer
 - [ ] Live CloudTrail watch mode
 - [ ] Org-wide repo hygiene dashboard
 

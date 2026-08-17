@@ -15,7 +15,7 @@ from rich import box
 
 from core.session import get_case_id
 from forensics.autopsy import print_autopsy_report
-from forensics.blast_radius import render_blast_radius_tree
+from forensics.blast_radius import categorize_actions, render_blast_radius_tree
 from forensics.remediation import print_remediation_playbook
 
 SUSPICIOUS_ACTIONS = {
@@ -116,6 +116,59 @@ def analyze_findings(findings: list, config, console: Console):
             }
             inspect_key(key_match.group(), config, console, exposure_context=ctx)
 
+
+def _build_forensic_aggregates(
+    by_day: dict,
+    by_action: dict,
+    by_resource: dict,
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Build JSON-safe aggregates shared by case files and exported reports."""
+    timeline = []
+    for day in sorted(by_day):
+        day_events = by_day[day]
+        timeline.append({
+            "date": day,
+            "events": len(day_events),
+            "suspicious": sum(
+                1 for event in day_events
+                if event.get("EventName") in SUSPICIOUS_ACTIONS
+            ),
+        })
+
+    blast_radius = []
+    categorized = categorize_actions(by_action)
+    services = sorted(
+        categorized.items(),
+        key=lambda item: (-sum(item[1].values()), item[0]),
+    )
+    for service, actions in services:
+        action_rows = [
+            {
+                "action": action,
+                "calls": count,
+                "risk_note": SUSPICIOUS_ACTIONS.get(action, "—"),
+            }
+            for action, count in sorted(
+                actions.items(),
+                key=lambda item: (-item[1], item[0]),
+            )
+        ]
+        blast_radius.append({
+            "service": service,
+            "total_calls": sum(actions.values()),
+            "actions": action_rows,
+        })
+
+    touched_resources = [
+        {"resource": resource, "accesses": count}
+        for resource, count in sorted(
+            by_resource.items(),
+            key=lambda item: (-item[1], item[0]),
+        )[:15]
+    ]
+    return timeline, blast_radius, touched_resources
+
+
 def build_forensic_report(key_id: str, events: list, console: Console, days: int, exposure_context: dict | None = None):
     by_day = defaultdict(list)
     by_action = defaultdict(int)
@@ -159,6 +212,11 @@ def build_forensic_report(key_id: str, events: list, console: Console, days: int
             pass
 
     exposure_days = (last_seen - first_seen).days if first_seen and last_seen else 0
+    timeline, blast_radius, touched_resources = _build_forensic_aggregates(
+        by_day,
+        by_action,
+        by_resource,
+    )
 
     console.print("[red]━━━ ACTIVITY TIMELINE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/red]")
     console.print()
@@ -256,7 +314,14 @@ def build_forensic_report(key_id: str, events: list, console: Console, days: int
     from core.case_store import add_autopsy_summary
     add_autopsy_summary({
         "key_id": key_id,
+        "lookback_days": days,
+        "first_seen": first_seen.isoformat() if first_seen else None,
+        "last_seen": last_seen.isoformat() if last_seen else None,
+        "active_window_days": exposure_days,
         "total_events": len(events),
         "suspicious_events": len(suspicious_events),
-        "source_ips": list(source_ips)[:10],
+        "source_ips": sorted(source_ips)[:10],
+        "timeline": timeline,
+        "blast_radius": blast_radius,
+        "touched_resources": touched_resources,
     })
